@@ -28,6 +28,7 @@ class MailbookServiceProvider extends PackageServiceProvider
         $this->app->singleton(MailCapture::class);
         $this->app->singleton(LocaleState::class);
         $this->app->singleton(MailRegistry::class);
+        $this->app->singleton(RegistrarContext::class);
         $this->app->singleton(Mailbook::class);
     }
 

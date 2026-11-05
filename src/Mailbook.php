@@ -21,12 +21,11 @@ use Xammie\Mailbook\Data\MailableItem;
  */
 class Mailbook
 {
-    protected ?MailRegistrar $registrar = null;
-
     public function __construct(
         protected MailRegistry $registry,
         protected MailCapture $capture,
         protected LocaleState $localeState,
+        protected RegistrarContext $context,
     ) {}
 
     public function add(string|Closure|Mailable|Notification $class): MailableItem
@@ -56,11 +55,7 @@ class Mailbook
 
     private function registrar(): MailRegistrar
     {
-        if ($this->registrar instanceof MailRegistrar) {
-            return $this->registrar;
-        }
-
-        return MailRegistrar::make($this->registry->collection());
+        return $this->context->current() ?? MailRegistrar::make($this->registry->collection(), $this->context);
     }
 
     /**
@@ -115,11 +110,11 @@ class Mailbook
 
     public function setRegistrar(MailRegistrar $registrar): void
     {
-        $this->registrar = $registrar;
+        $this->context->set($registrar);
     }
 
     public function clearRegistrar(): void
     {
-        $this->registrar = null;
+        $this->context->clear();
     }
 }
