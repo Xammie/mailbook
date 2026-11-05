@@ -27,6 +27,7 @@ class MailbookServiceProvider extends PackageServiceProvider
         // relying on the facade instance cache to keep one instance alive.
         $this->app->singleton(MailCapture::class);
         $this->app->singleton(LocaleState::class);
+        $this->app->singleton(MailRegistry::class);
         $this->app->singleton(Mailbook::class);
     }
 

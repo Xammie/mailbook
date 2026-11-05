@@ -7,14 +7,15 @@ namespace Xammie\Mailbook\Http\Controllers;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Xammie\Mailbook\Data\MailableItem;
-use Xammie\Mailbook\Facades\Mailbook;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
+use Xammie\Mailbook\MailRegistry;
 use Xammie\Mailbook\Support\FakeSeedGenerator;
 
 class MailDownloadController
 {
     public function __construct(
         private readonly FakeSeedGenerator $fakeSeedGenerator,
+        private readonly MailRegistry $registry,
     ) {}
 
     public function __invoke(MailbookRequest $request): Response
@@ -23,7 +24,7 @@ class MailDownloadController
             abort(404);
         }
 
-        $current = Mailbook::retrieve(
+        $current = $this->registry->retrieve(
             class: $request->class(),
             variant: $request->variant(),
             locale: $request->locale(),

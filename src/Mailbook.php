@@ -11,23 +11,23 @@ use Illuminate\Support\Collection;
 use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\MailableGroup;
 use Xammie\Mailbook\Data\MailableItem;
-use Xammie\Mailbook\Data\MailCollection;
-use Xammie\Mailbook\Exceptions\MailbookException;
 
+/**
+ * The user facing interface to register and inspect mails.
+ *
+ * Registration happens in the mailbook route file via this class, the state
+ * itself is owned by the injected services which are available through the
+ * container.
+ */
 class Mailbook
 {
-    protected MailCollection $collection;
-
-    protected bool $hasCollected = false;
-
     protected ?MailRegistrar $registrar = null;
 
     public function __construct(
+        protected MailRegistry $registry,
         protected MailCapture $capture,
         protected LocaleState $localeState,
-    ) {
-        $this->collection = new MailCollection;
-    }
+    ) {}
 
     public function add(string|Closure|Mailable|Notification $class): MailableItem
     {
@@ -60,7 +60,7 @@ class Mailbook
             return $this->registrar;
         }
 
-        return MailRegistrar::make($this->collection);
+        return MailRegistrar::make($this->registry->collection());
     }
 
     /**
@@ -68,9 +68,7 @@ class Mailbook
      */
     public function mailables(): Collection
     {
-        $this->collect();
-
-        return $this->collection->all();
+        return $this->registry->mailables();
     }
 
     /**
@@ -78,42 +76,12 @@ class Mailbook
      */
     public function groupedMailables(): Collection
     {
-        $output = collect();
-        $items = $this->mailables();
-        $categories = [];
-
-        foreach ($items as $item) {
-            if ($item->hasCategory() && ! in_array($item->getCategory(), $categories, true)) {
-                $categories[] = $item->getCategory();
-                $categoryItems = $items
-                    ->filter(fn (MailableItem $mailable) => $mailable->getCategory() === $item->getCategory())
-                    ->values();
-
-                $output->push(new MailableGroup(
-                    label: $item->getCategory() ?? '',
-                    items: $categoryItems,
-                ));
-            } elseif (! in_array($item->getCategory(), $categories, true)) {
-                $output->push($item);
-            }
-        }
-
-        return $output;
+        return $this->registry->groupedMailables();
     }
 
-    private function collect(): void
+    public function retrieve(?string $class, ?string $variant, ?string $locale, bool $fallback = false): ?MailableItem
     {
-        if ($this->hasCollected) {
-            return;
-        }
-
-        $filename = config('mailbook.route_file', base_path('routes/mailbook.php'));
-
-        if (is_string($filename) && file_exists($filename)) {
-            include $filename;
-
-            $this->hasCollected = true;
-        }
+        return $this->registry->retrieve($class, $variant, $locale, $fallback);
     }
 
     public function setLocale(mixed $locale): ?string
@@ -153,34 +121,5 @@ class Mailbook
     public function clearRegistrar(): void
     {
         $this->registrar = null;
-    }
-
-    public function retrieve(?string $class, ?string $variant, ?string $locale, bool $fallback = false): ?MailableItem
-    {
-        $mailables = $this->mailables();
-
-        if ($mailables->isEmpty()) {
-            throw new MailbookException('No mailbook mailables registered');
-        }
-
-        $selected = null;
-
-        if ($class) {
-            $selected = $mailables->first(fn (MailableItem $mailable) => mb_strtolower($mailable->class()) === mb_strtolower($class));
-        }
-
-        if (! $selected instanceof MailableItem && $fallback) {
-            $selected = $mailables->first();
-        }
-
-        if (! $selected instanceof MailableItem) {
-            return null;
-        }
-
-        $selected->selectVariant($variant);
-
-        $this->setLocale($locale ?? config('app.locale'));
-
-        return $selected;
     }
 }

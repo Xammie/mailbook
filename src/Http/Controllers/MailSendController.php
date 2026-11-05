@@ -6,13 +6,13 @@ namespace Xammie\Mailbook\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Xammie\Mailbook\Data\MailableItem;
-use Xammie\Mailbook\Facades\Mailbook;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
 use Xammie\Mailbook\MailbookConfig;
+use Xammie\Mailbook\MailRegistry;
 
 class MailSendController
 {
-    public function __construct(private readonly MailbookConfig $config) {}
+    public function __construct(private readonly MailbookConfig $config, private readonly MailRegistry $registry) {}
 
     public function __invoke(MailbookRequest $request): RedirectResponse
     {
@@ -20,7 +20,7 @@ class MailSendController
             abort(404);
         }
 
-        $current = Mailbook::retrieve(
+        $current = $this->registry->retrieve(
             class: $request->class(),
             variant: $request->variant(),
             locale: $request->locale(),

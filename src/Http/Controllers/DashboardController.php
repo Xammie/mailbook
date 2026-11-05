@@ -8,10 +8,10 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\HtmlString;
 use Xammie\Mailbook\Data\MailableItem;
-use Xammie\Mailbook\Facades\Mailbook;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
 use Xammie\Mailbook\LocaleState;
 use Xammie\Mailbook\MailbookConfig;
+use Xammie\Mailbook\MailRegistry;
 use Xammie\Mailbook\Support\FakeSeedGenerator;
 
 class DashboardController
@@ -20,14 +20,15 @@ class DashboardController
         private readonly FakeSeedGenerator $fakeSeedGenerator,
         private readonly MailbookConfig $config,
         private readonly LocaleState $localeState,
+        private readonly MailRegistry $registry,
     ) {}
 
     public function __invoke(MailbookRequest $request): View
     {
-        $mailables = Mailbook::groupedMailables();
+        $mailables = $this->registry->groupedMailables();
 
         /** @var MailableItem $current */
-        $current = Mailbook::retrieve(
+        $current = $this->registry->retrieve(
             class: $request->class(),
             variant: $request->variant(),
             locale: $request->locale(),
