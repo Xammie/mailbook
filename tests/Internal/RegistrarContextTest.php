@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
 use Xammie\Mailbook\Data\MailCollection;
+use Xammie\Mailbook\Internal\RegistrarContext;
 use Xammie\Mailbook\MailRegistrar;
-use Xammie\Mailbook\RegistrarContext;
+use Xammie\Mailbook\Tests\TestCase;
 
-class RegistrarContextTest extends TestCase
+final class RegistrarContextTest extends TestCase
 {
     public function test_is_empty_by_default(): void
     {

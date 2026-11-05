@@ -6,7 +6,7 @@ namespace Xammie\Mailbook\Tests;
 
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Facades\Mailbook;
-use Xammie\Mailbook\MailRegistry;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Tests\Fixtures\Mails\ClassicMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;

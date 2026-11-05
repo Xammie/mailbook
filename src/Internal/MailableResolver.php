@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook;
+namespace Xammie\Mailbook\Internal;
 
 use Closure;
 use Illuminate\Contracts\Mail\Mailable;

@@ -6,10 +6,10 @@ namespace Xammie\Mailbook\Tests;
 
 use Xammie\Mailbook\Data\MailCollection;
 use Xammie\Mailbook\Facades\Mailbook;
+use Xammie\Mailbook\Internal\MailRegistry;
+use Xammie\Mailbook\Internal\RegistrarContext;
 use Xammie\Mailbook\Mailbook as MailbookClass;
 use Xammie\Mailbook\MailRegistrar;
-use Xammie\Mailbook\MailRegistry;
-use Xammie\Mailbook\RegistrarContext;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 

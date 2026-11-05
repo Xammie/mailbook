@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook;
+namespace Xammie\Mailbook\Internal;
+
+use Xammie\Mailbook\MailbookConfig;
 
 /**
  * @internal

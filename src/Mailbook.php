@@ -8,6 +8,8 @@ use Closure;
 use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Notifications\Notification;
 use Xammie\Mailbook\Data\MailableItem;
+use Xammie\Mailbook\Internal\MailRegistry;
+use Xammie\Mailbook\Internal\RegistrarContext;
 
 /**
  * The user facing interface to register mails.

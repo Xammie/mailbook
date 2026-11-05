@@ -41,7 +41,7 @@ Key details when touching this flow:
 
 ## Layout
 
-- `src/` — package code. `Data/` = domain objects (`MailableItem`, `MailableVariant`, `MailableGroup`, `MailCollection`, `ResolvedMail`); `Http/` = controllers/request/middleware; `Support/` = helpers; `Traits/` = `HasLabel`/`HasCategory`/`HasComment`.
+- `src/` — package code. The root is the public API (`Mailbook`, `MailRegistrar`) plus `MailbookConfig` and the service provider; `Internal/` = container-registered `@internal` services — state (`MailRegistry`, `RegistrarContext`, `LocaleState`, `MailCapture`) and render pipeline (`MailableResolver`, `MailableSender`, `MailbookTransport`) — and stays in Infection scope, unlike `Support/`; `Data/` = domain objects (`MailableItem`, `MailableVariant`, `MailableGroup`, `MailCollection`, `ResolvedMail`); `Http/` = controllers/request/middleware; `Support/` = helpers; `Traits/` = `HasLabel`/`HasCategory`/`HasComment`.
 - `config/mailbook.php` — published config (enabled, route_prefix, locales, send, database_rollback, middlewares, ...).
 - `resources/views/` — Blade UI (`mailbook::` namespace); `resources/css|js` = source, `resources/dist` = built.
 - `tests/` — mirrors `src/` structure; `tests/Fixtures/Mails/` has sample mailables/notifications used as test subjects; `tests/lang/nl.json` for localization tests.

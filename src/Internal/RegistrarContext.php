@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook;
+namespace Xammie\Mailbook\Internal;
+
+use Xammie\Mailbook\MailRegistrar;
 
 /**
  * Keeps track of the registrar that is currently active, so chained context

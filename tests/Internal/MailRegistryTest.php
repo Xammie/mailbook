@@ -2,22 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
 use Xammie\Mailbook\Data\MailableGroup;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Exceptions\MailbookException;
 use Xammie\Mailbook\Facades\Mailbook;
-use Xammie\Mailbook\LocaleState;
+use Xammie\Mailbook\Internal\LocaleState;
+use Xammie\Mailbook\Internal\MailRegistry;
+use Xammie\Mailbook\Internal\RegistrarContext;
 use Xammie\Mailbook\MailbookConfig;
 use Xammie\Mailbook\MailRegistrar;
-use Xammie\Mailbook\MailRegistry;
-use Xammie\Mailbook\RegistrarContext;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TranslatedMail;
+use Xammie\Mailbook\Tests\TestCase;
 
-class MailRegistryTest extends TestCase
+final class MailRegistryTest extends TestCase
 {
     public function test_holds_and_returns_registered_mailables(): void
     {

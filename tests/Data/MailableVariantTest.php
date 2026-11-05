@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Xammie\Mailbook\Tests\Data;
 
 use Xammie\Mailbook\Data\MailableVariant;
-use Xammie\Mailbook\MailableResolver;
+use Xammie\Mailbook\Internal\MailableResolver;
 use Xammie\Mailbook\Tests\TestCase;
 
 final class MailableVariantTest extends TestCase

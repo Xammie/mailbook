@@ -6,7 +6,7 @@ namespace Xammie\Mailbook\Data;
 
 use Closure;
 use Illuminate\Contracts\Mail\Mailable;
-use Xammie\Mailbook\MailableResolver;
+use Xammie\Mailbook\Internal\MailableResolver;
 
 /**
  * @internal

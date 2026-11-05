@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook;
+namespace Xammie\Mailbook\Internal;
 
 use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Notifications\Notification;
@@ -12,13 +12,16 @@ use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\ResolvedMail;
 use Xammie\Mailbook\Support\ConfigInjector;
 
+/**
+ * @internal
+ */
 class MailableSender
 {
     private readonly ConfigInjector $injector;
 
-    private MailCapture $capture;
+    private readonly MailCapture $capture;
 
-    private LocaleState $localeState;
+    private readonly LocaleState $localeState;
 
     public function __construct(
         private readonly Mailable|Notification $subject,

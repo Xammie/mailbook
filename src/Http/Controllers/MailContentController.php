@@ -7,7 +7,7 @@ namespace Xammie\Mailbook\Http\Controllers;
 use Illuminate\Contracts\View\View;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
-use Xammie\Mailbook\MailRegistry;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Support\FakeSeedGenerator;
 
 class MailContentController

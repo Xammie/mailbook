@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
 use Symfony\Component\Mime\Email;
-use Xammie\Mailbook\MailCapture;
+use Xammie\Mailbook\Internal\MailCapture;
+use Xammie\Mailbook\Tests\TestCase;
 
-class MailCaptureTest extends TestCase
+final class MailCaptureTest extends TestCase
 {
     public function test_is_empty_by_default(): void
     {
