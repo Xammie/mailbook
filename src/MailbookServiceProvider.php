@@ -21,6 +21,13 @@ class MailbookServiceProvider extends PackageServiceProvider
             ->hasCommand(InstallMailbookCommand::class);
     }
 
+    public function packageRegistered(): void
+    {
+        // Register the mailbook state explicitly as a singleton, instead of
+        // relying on the facade instance cache to keep one instance alive.
+        $this->app->singleton(Mailbook::class);
+    }
+
     public function packageBooted(): void
     {
         $this->app->extend('mail.manager', fn (MailManager $manager): MailManager => $manager->extend('mailbook', fn () => new MailbookTransport));
