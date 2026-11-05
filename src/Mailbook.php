@@ -7,24 +7,19 @@ namespace Xammie\Mailbook;
 use Closure;
 use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Collection;
-use Symfony\Component\Mime\Email;
-use Xammie\Mailbook\Data\MailableGroup;
 use Xammie\Mailbook\Data\MailableItem;
 
 /**
- * The user facing interface to register and inspect mails.
+ * The user facing interface to register mails.
  *
- * Registration happens in the mailbook route file via this class, the state
- * itself is owned by the injected services which are available through the
- * container.
+ * Registration happens in the mailbook route file via this class. The state
+ * itself is owned by container registered services like MailRegistry, which
+ * are resolved through dependency injection where needed.
  */
 class Mailbook
 {
     public function __construct(
         protected MailRegistry $registry,
-        protected MailCapture $capture,
-        protected LocaleState $localeState,
         protected RegistrarContext $context,
     ) {}
 
@@ -56,65 +51,5 @@ class Mailbook
     private function registrar(): MailRegistrar
     {
         return $this->context->current() ?? MailRegistrar::make($this->registry->collection(), $this->context);
-    }
-
-    /**
-     * @return Collection<int, MailableItem>
-     */
-    public function mailables(): Collection
-    {
-        return $this->registry->mailables();
-    }
-
-    /**
-     * @return Collection<int, MailableItem|MailableGroup>
-     */
-    public function groupedMailables(): Collection
-    {
-        return $this->registry->groupedMailables();
-    }
-
-    public function retrieve(?string $class, ?string $variant, ?string $locale, bool $fallback = false): ?MailableItem
-    {
-        return $this->registry->retrieve($class, $variant, $locale, $fallback);
-    }
-
-    public function setLocale(mixed $locale): ?string
-    {
-        return $this->localeState->set($locale);
-    }
-
-    public function getLocale(): ?string
-    {
-        return $this->localeState->current();
-    }
-
-    public function getMessage(): ?Email
-    {
-        return $this->capture->get();
-    }
-
-    public function setMessage(Email $message): self
-    {
-        $this->capture->set($message);
-
-        return $this;
-    }
-
-    public function clearMessage(): self
-    {
-        $this->capture->clear();
-
-        return $this;
-    }
-
-    public function setRegistrar(MailRegistrar $registrar): void
-    {
-        $this->context->set($registrar);
-    }
-
-    public function clearRegistrar(): void
-    {
-        $this->context->clear();
     }
 }

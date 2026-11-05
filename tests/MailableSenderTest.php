@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Mail;
 use Mockery;
 use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\ResolvedMail;
-use Xammie\Mailbook\Facades\Mailbook;
 use Xammie\Mailbook\LocaleState;
 use Xammie\Mailbook\MailableSender;
 use Xammie\Mailbook\MailbookConfig;
@@ -87,7 +86,7 @@ final class MailableSenderTest extends TestCase
     {
         $mailableSender = new MailableSender(new TestMail);
         $mailableSender->collect();
-        self::assertNull(Mailbook::getMessage());
+        self::assertNull(app(MailCapture::class)->get());
     }
 
     public function test_will_inject_driver_config(): void
