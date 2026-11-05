@@ -96,7 +96,7 @@ class MailRegistry
         return $this->collection;
     }
 
-    protected function collect(): void
+    private function collect(): void
     {
         if ($this->hasCollected) {
             return;

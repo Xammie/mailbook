@@ -30,7 +30,7 @@ class LocaleState
     /**
      * @return array<int, string>
      */
-    protected function localeCodes(): array
+    private function localeCodes(): array
     {
         return array_keys($this->config->getLocales());
     }
