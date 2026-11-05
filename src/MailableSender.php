@@ -10,16 +10,25 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\ResolvedMail;
-use Xammie\Mailbook\Facades\Mailbook as MailbookFacade;
 use Xammie\Mailbook\Support\ConfigInjector;
 
 class MailableSender
 {
     private readonly ConfigInjector $injector;
 
-    public function __construct(private readonly Mailable|Notification $subject, public mixed $notifiable = null)
-    {
+    private MailCapture $capture;
+
+    private LocaleState $localeState;
+
+    public function __construct(
+        private readonly Mailable|Notification $subject,
+        public mixed $notifiable = null,
+        ?MailCapture $capture = null,
+        ?LocaleState $localeState = null,
+    ) {
         $this->injector = new ConfigInjector;
+        $this->capture = $capture ?? app(MailCapture::class);
+        $this->localeState = $localeState ?? app(LocaleState::class);
     }
 
     public function collect(): ResolvedMail
@@ -29,7 +38,7 @@ class MailableSender
         $this->send();
 
         /** @var Email $mail */
-        $mail = MailbookFacade::getMessage();
+        $mail = $this->capture->get();
 
         $this->cleanup();
 
@@ -47,14 +56,14 @@ class MailableSender
 
     private function cleanup(): void
     {
-        MailbookFacade::clearMessage();
+        $this->capture->clear();
 
         $this->injector->revert();
     }
 
     private function useLocale(): void
     {
-        $locale = MailbookFacade::getLocale();
+        $locale = $this->localeState->current();
 
         if ($locale) {
             $this->subject->locale($locale);

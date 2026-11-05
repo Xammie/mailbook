@@ -20,14 +20,12 @@ class Mailbook
 
     protected bool $hasCollected = false;
 
-    protected ?string $locale = null;
-
-    protected ?Email $message = null;
-
     protected ?MailRegistrar $registrar = null;
 
-    public function __construct()
-    {
+    public function __construct(
+        protected MailCapture $capture,
+        protected LocaleState $localeState,
+    ) {
         $this->collection = new MailCollection;
     }
 
@@ -120,44 +118,29 @@ class Mailbook
 
     public function setLocale(mixed $locale): ?string
     {
-        if (! is_string($locale) || ! in_array($locale, $this->localeCodes(), true)) {
-            return null;
-        }
-
-        return $this->locale = $locale;
+        return $this->localeState->set($locale);
     }
 
     public function getLocale(): ?string
     {
-        return $this->locale;
-    }
-
-    private function localeCodes(): array
-    {
-        $locales = config('mailbook.locales');
-
-        if (! is_array($locales)) {
-            return [];
-        }
-
-        return array_keys($locales);
+        return $this->localeState->current();
     }
 
     public function getMessage(): ?Email
     {
-        return $this->message;
+        return $this->capture->get();
     }
 
     public function setMessage(Email $message): self
     {
-        $this->message = $message;
+        $this->capture->set($message);
 
         return $this;
     }
 
     public function clearMessage(): self
     {
-        $this->message = null;
+        $this->capture->clear();
 
         return $this;
     }
