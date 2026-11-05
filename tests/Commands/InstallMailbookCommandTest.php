@@ -6,7 +6,7 @@ namespace Xammie\Mailbook\Tests\Commands;
 
 use Symfony\Component\Console\Command\Command;
 use Xammie\Mailbook\Commands\InstallMailbookCommand;
-use Xammie\Mailbook\Facades\Mailbook;
+use Xammie\Mailbook\MailRegistry;
 use Xammie\Mailbook\Tests\TestCase;
 
 final class InstallMailbookCommandTest extends TestCase
@@ -33,7 +33,7 @@ final class InstallMailbookCommandTest extends TestCase
     {
         $this->artisan(InstallMailbookCommand::class)->assertExitCode(Command::SUCCESS);
         require_once base_path('app/Mail/MailbookMail.php');
-        $mails = Mailbook::mailables();
+        $mails = app(MailRegistry::class)->mailables();
         self::assertCount(1, $mails);
     }
 
@@ -41,8 +41,8 @@ final class InstallMailbookCommandTest extends TestCase
     {
         $this->artisan(InstallMailbookCommand::class)->assertExitCode(Command::SUCCESS);
         require_once base_path('app/Mail/MailbookMail.php');
-        Mailbook::mailables();
-        $mails = Mailbook::mailables();
+        app(MailRegistry::class)->mailables();
+        $mails = app(MailRegistry::class)->mailables();
         self::assertCount(1, $mails);
     }
 
@@ -51,7 +51,7 @@ final class InstallMailbookCommandTest extends TestCase
         config()->set('mailbook.route_file', base_path('routes/unknown.php'));
         $this->artisan(InstallMailbookCommand::class)->assertExitCode(Command::SUCCESS);
         require_once base_path('app/Mail/MailbookMail.php');
-        $mails = Mailbook::mailables();
+        $mails = app(MailRegistry::class)->mailables();
         self::assertEmpty($mails);
     }
 
@@ -61,7 +61,7 @@ final class InstallMailbookCommandTest extends TestCase
 
         require_once base_path('app/Mail/MailbookMail.php');
 
-        $mails = Mailbook::mailables();
+        $mails = app(MailRegistry::class)->mailables();
         foreach ($mails as $mail) {
             self::assertNotEmpty($mail->content());
             if ($mail->hasVariants()) {

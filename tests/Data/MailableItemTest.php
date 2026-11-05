@@ -10,6 +10,7 @@ use UnexpectedValueException;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Exceptions\MailbookException;
 use Xammie\Mailbook\Facades\Mailbook;
+use Xammie\Mailbook\MailRegistry;
 use Xammie\Mailbook\Support\ConfigInjector;
 use Xammie\Mailbook\Tests\Fixtures\Mails\NotificationMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
@@ -116,7 +117,7 @@ final class MailableItemTest extends TestCase
     public function test_is_equal(): void
     {
         $item = Mailbook::add(TestMail::class);
-        $other = Mailbook::mailables()->first();
+        $other = app(MailRegistry::class)->mailables()->first();
         self::assertInstanceOf(MailableItem::class, $other);
         self::assertTrue($item->is($other));
     }
