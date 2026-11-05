@@ -9,7 +9,6 @@ use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Notifications\Notification;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Data\MailCollection;
-use Xammie\Mailbook\Facades\Mailbook;
 
 class MailRegistrar
 {
@@ -21,11 +20,11 @@ class MailRegistrar
 
     protected mixed $notifiable = null;
 
-    public function __construct(protected MailCollection $collection) {}
+    public function __construct(protected MailCollection $collection, protected RegistrarContext $context) {}
 
-    public static function make(MailCollection $collection): self
+    public static function make(MailCollection $collection, RegistrarContext $context): self
     {
-        return new self($collection);
+        return new self($collection, $context);
     }
 
     public function label(string $label): self
@@ -79,11 +78,11 @@ class MailRegistrar
 
     public function group(Closure $closure): self
     {
-        Mailbook::setRegistrar($this);
+        $this->context->set($this);
 
         $closure();
 
-        Mailbook::clearRegistrar();
+        $this->context->clear();
 
         return $this;
     }
