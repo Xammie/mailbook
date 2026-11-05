@@ -10,13 +10,18 @@ use Illuminate\Mail\PendingMail;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Mockery;
+use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\ResolvedMail;
 use Xammie\Mailbook\Facades\Mailbook;
+use Xammie\Mailbook\LocaleState;
 use Xammie\Mailbook\MailableSender;
+use Xammie\Mailbook\MailbookConfig;
+use Xammie\Mailbook\MailCapture;
 use Xammie\Mailbook\Tests\Fixtures\Mails\AfterCommitMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\ShouldQueueMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestNotification;
+use Xammie\Mailbook\Tests\Fixtures\Mails\TranslatedMail;
 use Xammie\Mailbook\Tests\Fixtures\User;
 
 final class MailableSenderTest extends TestCase
@@ -125,5 +130,32 @@ final class MailableSenderTest extends TestCase
         $mailableSender = new MailableSender(new TestNotification, new User(['email' => 'test@mailbook.dev']));
         $mail = $mailableSender->collect();
         self::assertSame(['test@mailbook.dev'], $mail->to());
+    }
+
+    public function test_uses_given_message_capture(): void
+    {
+        $capture = new MailCapture;
+        $capture->set((new Email)->subject('Sentinel subject'));
+
+        $mailableSender = new MailableSender(new TestMail, null, $capture, app(LocaleState::class));
+
+        // reads the injected capture, not the container bound one
+        self::assertSame('Sentinel subject', $mailableSender->collect()->subject());
+    }
+
+    public function test_uses_given_locale_state(): void
+    {
+        config()->set('mailbook.locales', [
+            'en' => 'English',
+            'nl' => 'Dutch',
+        ]);
+        app('translator')->addJsonPath(__DIR__.'/lang');
+
+        $localeState = new LocaleState(new MailbookConfig);
+        $localeState->set('nl');
+
+        $mailableSender = new MailableSender(new TranslatedMail, null, app(MailCapture::class), $localeState);
+
+        self::assertSame('Voorbeeld e-mail onderwerp', $mailableSender->collect()->subject());
     }
 }

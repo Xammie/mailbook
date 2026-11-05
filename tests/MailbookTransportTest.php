@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Xammie\Mailbook\Tests;
 
-use Xammie\Mailbook\MailCapture;
 use Xammie\Mailbook\MailbookTransport;
+use Xammie\Mailbook\MailCapture;
 
 final class MailbookTransportTest extends TestCase
 {
