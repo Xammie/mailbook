@@ -6,7 +6,7 @@ namespace Xammie\Mailbook\Tests\Commands;
 
 use Symfony\Component\Console\Command\Command;
 use Xammie\Mailbook\Commands\InstallMailbookCommand;
-use Xammie\Mailbook\MailRegistry;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Tests\TestCase;
 
 final class InstallMailbookCommandTest extends TestCase

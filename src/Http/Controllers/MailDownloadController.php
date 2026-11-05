@@ -8,7 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
-use Xammie\Mailbook\MailRegistry;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Support\FakeSeedGenerator;
 
 class MailDownloadController

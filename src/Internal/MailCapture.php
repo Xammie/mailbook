@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook;
+namespace Xammie\Mailbook\Internal;
 
 use Symfony\Component\Mime\Email;
 

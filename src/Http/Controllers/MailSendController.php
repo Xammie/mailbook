@@ -7,8 +7,8 @@ namespace Xammie\Mailbook\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\MailbookConfig;
-use Xammie\Mailbook\MailRegistry;
 
 class MailSendController
 {

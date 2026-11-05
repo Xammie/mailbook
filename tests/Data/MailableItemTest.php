@@ -10,7 +10,7 @@ use UnexpectedValueException;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Exceptions\MailbookException;
 use Xammie\Mailbook\Facades\Mailbook;
-use Xammie\Mailbook\MailRegistry;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Support\ConfigInjector;
 use Xammie\Mailbook\Tests\Fixtures\Mails\NotificationMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;

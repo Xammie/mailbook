@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\HtmlString;
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Http\Requests\MailbookRequest;
-use Xammie\Mailbook\LocaleState;
+use Xammie\Mailbook\Internal\LocaleState;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\MailbookConfig;
-use Xammie\Mailbook\MailRegistry;
 use Xammie\Mailbook\Support\FakeSeedGenerator;
 
 class DashboardController

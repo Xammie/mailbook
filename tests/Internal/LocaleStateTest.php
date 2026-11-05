@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
-use Xammie\Mailbook\LocaleState;
+use Xammie\Mailbook\Internal\LocaleState;
 use Xammie\Mailbook\MailbookConfig;
+use Xammie\Mailbook\Tests\TestCase;
 
-class LocaleStateTest extends TestCase
+final class LocaleStateTest extends TestCase
 {
     public function test_starts_without_locale(): void
     {

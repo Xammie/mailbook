@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Events\MessageSent;
@@ -12,16 +12,17 @@ use Illuminate\Support\Facades\Mail;
 use Mockery;
 use Symfony\Component\Mime\Email;
 use Xammie\Mailbook\Data\ResolvedMail;
-use Xammie\Mailbook\LocaleState;
-use Xammie\Mailbook\MailableSender;
+use Xammie\Mailbook\Internal\LocaleState;
+use Xammie\Mailbook\Internal\MailableSender;
+use Xammie\Mailbook\Internal\MailCapture;
 use Xammie\Mailbook\MailbookConfig;
-use Xammie\Mailbook\MailCapture;
 use Xammie\Mailbook\Tests\Fixtures\Mails\AfterCommitMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\ShouldQueueMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestNotification;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TranslatedMail;
 use Xammie\Mailbook\Tests\Fixtures\User;
+use Xammie\Mailbook\Tests\TestCase;
 
 final class MailableSenderTest extends TestCase
 {
@@ -148,7 +149,7 @@ final class MailableSenderTest extends TestCase
             'en' => 'English',
             'nl' => 'Dutch',
         ]);
-        app('translator')->addJsonPath(__DIR__.'/lang');
+        app('translator')->addJsonPath(__DIR__.'/../lang');
 
         $localeState = new LocaleState(new MailbookConfig);
         $localeState->set('nl');

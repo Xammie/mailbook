@@ -8,6 +8,11 @@ use Illuminate\Mail\MailManager;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Xammie\Mailbook\Commands\InstallMailbookCommand;
+use Xammie\Mailbook\Internal\LocaleState;
+use Xammie\Mailbook\Internal\MailbookTransport;
+use Xammie\Mailbook\Internal\MailCapture;
+use Xammie\Mailbook\Internal\MailRegistry;
+use Xammie\Mailbook\Internal\RegistrarContext;
 
 class MailbookServiceProvider extends PackageServiceProvider
 {
