@@ -74,7 +74,7 @@ return [
     | This option allows you to enable the download mail button. When enabled
     | mails can be downloaded as a complete .eml file including headers.
     */
-    'download' => false,
+    'download' => true,
 
     /*
     |--------------------------------------------------------------------------
