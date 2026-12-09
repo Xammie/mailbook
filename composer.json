@@ -33,8 +33,14 @@
         "phpunit/phpunit": "11.*",
         "rector/rector": "^2.0",
         "spatie/invade": "^1.1 || ^2.1",
-        "tomasvotruba/bladestan": "^0.11.0"
+        "tomasvotruba/bladestan": "dev-fix/meta-hash-without-container as 0.11.8"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Xammie/bladestan"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "Xammie\\Mailbook\\": "src"

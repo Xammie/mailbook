@@ -37,7 +37,6 @@ jobs:
 
   phpstan:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
