@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\Str;
 use Xammie\Mailbook\Exceptions\MailbookException;
-use Xammie\Mailbook\Facades\Mailbook as MailbookFacade;
-use Xammie\Mailbook\MailableResolver;
+use Xammie\Mailbook\Internal\LocaleState;
+use Xammie\Mailbook\Internal\MailableResolver;
 use Xammie\Mailbook\Support\ConfigInjector;
 use Xammie\Mailbook\Support\Format;
 use Xammie\Mailbook\Traits\HasCategory;
@@ -213,7 +213,7 @@ class MailableItem
         $this->alwaysTo($email);
 
         $instance = $this->variantResolver()->instance();
-        $locale = MailbookFacade::getLocale();
+        $locale = app(LocaleState::class)->current();
 
         if (is_string($locale)) {
             $instance->locale($locale);

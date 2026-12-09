@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Xammie\Mailbook\Tests;
 
 use Xammie\Mailbook\Facades\Mailbook;
-use Xammie\Mailbook\MailableSender;
+use Xammie\Mailbook\Internal\MailableSender;
 use Xammie\Mailbook\Tests\Fixtures\Mails\ShouldQueueMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 
