@@ -213,20 +213,13 @@ makes rendering the mailbook page significantly slower.
 Since the return type is not required to function, it is easily forgotten. Therefore this package ships a Rector rule
 which adds the return type automatically, based on the `new` statements returned by the closure:
 
-```php
-// before
-Mailbook::add(function () {
-    $user = User::factory()->make();
-
-    return new VerificationMail($user, '/example/url');
-});
-
-// after
-Mailbook::add(function (): VerificationMail {
-    $user = User::factory()->make();
-
-    return new VerificationMail($user, '/example/url');
-});
+```diff
+-Mailbook::add(function () {
++Mailbook::add(function (): VerificationMail {
+     $user = User::factory()->make();
+ 
+     return new VerificationMail($user, '/example/url');
+ });
 ```
 
 To use the rule, add it to the `rector.php` of your project:
