@@ -26,7 +26,7 @@
         "ReturnRemoval": {
             "ignore": [
                 "Xammie\\Mailbook\\Data\\ResolvedMail::attachments::140",
-                "Xammie\\Mailbook\\Data\\MailableItem::currentVariant::162"
+                "Xammie\\Mailbook\\Data\\MailableItem::currentVariant::164"
             ],
         },
         "IfNegation": {
