@@ -308,6 +308,7 @@ final class DashboardControllerTest extends TestCase
     public function test_cannot_see_download_button_when_disabled(): void
     {
         $this->fakeSeedGenerator->expectsGetCurrentSeed(null);
+        config()->set('mailbook.download', false);
 
         Mailbook::add(TestMail::class);
 
