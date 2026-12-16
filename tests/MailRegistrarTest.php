@@ -6,6 +6,7 @@ namespace Xammie\Mailbook\Tests;
 
 use Xammie\Mailbook\Data\MailableItem;
 use Xammie\Mailbook\Facades\Mailbook;
+use Xammie\Mailbook\Internal\MailRegistry;
 use Xammie\Mailbook\Tests\Fixtures\Mails\ClassicMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
@@ -46,8 +47,8 @@ final class MailRegistrarTest extends TestCase
                 Mailbook::add(TestMail::class);
                 Mailbook::add(TestNotification::class);
             });
-        $first = Mailbook::mailables()->first();
-        $last = Mailbook::mailables()->last();
+        $first = app(MailRegistry::class)->mailables()->first();
+        $last = app(MailRegistry::class)->mailables()->last();
         self::assertInstanceOf(MailableItem::class, $first);
         self::assertSame(['test@mailbook.dev'], $first->to());
         self::assertInstanceOf(MailableItem::class, $last);
@@ -91,7 +92,7 @@ final class MailRegistrarTest extends TestCase
                 Mailbook::add(TestMail::class);
                 Mailbook::add(TestNotification::class);
             });
-        $first = Mailbook::mailables()->first();
+        $first = app(MailRegistry::class)->mailables()->first();
         self::assertInstanceOf(MailableItem::class, $first);
         self::assertSame(['test@mailbook.dev'], $first->to());
     }

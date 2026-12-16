@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Xammie\Mailbook\Tests;
+namespace Xammie\Mailbook\Tests\Internal;
 
 use Exception;
 use Generator;
@@ -10,12 +10,13 @@ use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
 use PHPUnit\Framework\Attributes\DataProvider;
 use UnexpectedValueException;
-use Xammie\Mailbook\Facades\Mailbook;
-use Xammie\Mailbook\MailableResolver;
+use Xammie\Mailbook\Internal\MailableResolver;
+use Xammie\Mailbook\Internal\MailCapture;
 use Xammie\Mailbook\Tests\Fixtures\Mails\NotificationMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\OtherMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestMail;
 use Xammie\Mailbook\Tests\Fixtures\Mails\TestNotification;
+use Xammie\Mailbook\Tests\TestCase;
 
 final class MailableResolverTest extends TestCase
 {
@@ -162,7 +163,7 @@ final class MailableResolverTest extends TestCase
         self::assertStringContainsString('The introduction to the notification.', $content);
         self::assertStringContainsString('Thank you for using our application!', $content);
         Event::assertDispatched(MessageSending::class);
-        self::assertNull(Mailbook::getMessage());
+        self::assertNull(app(MailCapture::class)->get());
     }
 
     public function test_can_resolve_mail_once(): void
